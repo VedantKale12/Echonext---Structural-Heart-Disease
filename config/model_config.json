@@ -1,0 +1,86 @@
+{
+    "project": "EchoNext Multimodal Structural Heart Disease",
+    "selected_single_model": "multimodal_cnn_full_s3",
+    "single_checkpoint": "multimodal_cnn_full_s3.pt",
+    "ensemble_members": [
+        "cnn_ecg_demo",
+        "multimodal_cnn_full",
+        "multimodal_transformer_full",
+        "multimodal_cnn_full_s2",
+        "multimodal_cnn_full_s3"
+    ],
+    "sampling_rate_hz": 250,
+    "duration_seconds": 10,
+    "samples_per_lead": 2500,
+    "number_of_leads": 12,
+    "model_ecg_input_shape": [
+        12,
+        2500
+    ],
+    "label_order": [
+        "AS",
+        "MR",
+        "LVH",
+        "Reduced_LVEF",
+        "Pulm_HTN",
+        "Any_SHD"
+    ],
+    "target_columns": {
+        "AS": "aortic_stenosis_moderate_or_greater_flag",
+        "MR": "mitral_regurgitation_moderate_or_greater_flag",
+        "LVH": "lvwt_gte_13_flag",
+        "Reduced_LVEF": "lvef_lte_45_flag",
+        "Pulm_HTN": "pasp_gte_45_flag",
+        "Any_SHD": "shd_moderate_or_greater_flag"
+    },
+    "tabular_array_column_order": [
+        "sex",
+        "age_at_ecg",
+        "ventricular_rate",
+        "atrial_rate",
+        "pr_interval",
+        "qrs_duration",
+        "qt_corrected"
+    ],
+    "setting_order": [
+        "inpatient",
+        "emergency",
+        "outpatient",
+        "procedural"
+    ],
+    "group_dimensions": {
+        "demo": 2,
+        "rates": 3,
+        "intervals": 4,
+        "setting": 4
+    },
+    "feature_groups": {
+        "demo": [
+            "age_at_ecg",
+            "sex"
+        ],
+        "rates": [
+            "ventricular_rate",
+            "atrial_rate",
+            "atrial_rate_missing"
+        ],
+        "intervals": [
+            "pr_interval",
+            "qrs_duration",
+            "qt_corrected",
+            "pr_interval_missing"
+        ],
+        "setting": [
+            "inpatient",
+            "emergency",
+            "outpatient",
+            "procedural"
+        ]
+    },
+    "preprocessing_notes": [
+        "Reproduce build_tab() from the notebook.",
+        "Reproduce ECGDataset waveform transformations.",
+        "Preserve the notebook's missing-value handling.",
+        "Use the architecture specified by EXPERIMENTS[model_name]."
+    ]
+}

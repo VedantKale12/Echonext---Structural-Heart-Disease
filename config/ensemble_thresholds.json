@@ -1,0 +1,29 @@
+{
+    "model_name": "ensemble",
+    "ensemble_members": [
+        "cnn_ecg_demo",
+        "multimodal_cnn_full",
+        "multimodal_transformer_full",
+        "multimodal_cnn_full_s2",
+        "multimodal_cnn_full_s3"
+    ],
+    "label_order": [
+        "AS",
+        "MR",
+        "LVH",
+        "Reduced_LVEF",
+        "Pulm_HTN",
+        "Any_SHD"
+    ],
+    "thresholds": {
+        "AS": 0.15711751580238342,
+        "MR": 0.233768492937088,
+        "LVH": 0.28573212027549744,
+        "Reduced_LVEF": 0.3628624975681305,
+        "Pulm_HTN": 0.26255324482917786,
+        "Any_SHD": 0.5279649496078491
+    },
+    "source": "validation",
+    "method": "roc_maximize_tpr_minus_fpr",
+    "combination_method": "arithmetic_mean_of_member_probabilities"
+}

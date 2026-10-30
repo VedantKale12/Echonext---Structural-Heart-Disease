@@ -1,0 +1,7 @@
+label,cnn_ecg_only,transformer_ecg_only,tabular_only,cnn_ecg_demo,multimodal_cnn_full,multimodal_transformer_full,multimodal_cnn_full_s2,multimodal_cnn_full_s3
+AS,0.836,0.836,0.857,0.877,0.884,0.882,0.885,0.88
+MR,0.828,0.819,0.776,0.831,0.832,0.827,0.839,0.837
+LVH,0.766,0.773,0.696,0.771,0.774,0.762,0.773,0.775
+Reduced_LVEF,0.9,0.883,0.803,0.897,0.894,0.886,0.896,0.898
+Pulm_HTN,0.791,0.769,0.719,0.806,0.8,0.788,0.792,0.806
+Any_SHD,0.84,0.826,0.77,0.844,0.841,0.831,0.842,0.844

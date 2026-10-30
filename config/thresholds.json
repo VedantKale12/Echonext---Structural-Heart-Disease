@@ -1,0 +1,22 @@
+{
+    "model_name": "multimodal_cnn_full_s3",
+    "checkpoint_file": "multimodal_cnn_full_s3.pt",
+    "label_order": [
+        "AS",
+        "MR",
+        "LVH",
+        "Reduced_LVEF",
+        "Pulm_HTN",
+        "Any_SHD"
+    ],
+    "thresholds": {
+        "AS": 0.15190638601779938,
+        "MR": 0.24454335868358612,
+        "LVH": 0.35880228877067566,
+        "Reduced_LVEF": 0.26702573895454407,
+        "Pulm_HTN": 0.3116363286972046,
+        "Any_SHD": 0.5182719230651855
+    },
+    "source": "validation",
+    "method": "roc_maximize_tpr_minus_fpr"
+}

@@ -1,0 +1,9 @@
+,macro_AUROC,macro_AUPRC,macro_sensitivity,macro_specificity,macro_F1,val_macro_AUROC
+cnn_ecg_only,0.827,0.478,0.7419,0.7538,0.4519,0.8246
+transformer_ecg_only,0.8178,0.4676,0.7371,0.7495,0.4498,0.8163
+tabular_only,0.7703,0.3768,0.6987,0.698,0.398,0.7582
+cnn_ecg_demo,0.8377,0.4948,0.7134,0.7981,0.4718,0.8351
+multimodal_cnn_full,0.8376,0.506,0.7681,0.754,0.4644,0.8381
+multimodal_transformer_full,0.8293,0.4831,0.7389,0.7628,0.4549,0.8272
+multimodal_cnn_full_s2,0.8376,0.5048,0.7848,0.7319,0.458,0.8375
+multimodal_cnn_full_s3,0.84,0.5049,0.7478,0.773,0.4689,0.8382
