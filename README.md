@@ -2,8 +2,9 @@
 
 [![Python](https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.15%2B-ee4c2c.svg)](https://pytorch.org/)
-[![Streamlit](https://img.shields.io/badge/Streamlit-1.66%2B-FF4B4B.svg)](https://streamlit.io/)
-[![Tests](https://img.shields.io/badge/Tests-33%20Passed-brightgreen.svg)]()
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.170%2B-009688.svg)](https://fastapi.tiangolo.com/)
+[![React](https://img.shields.io/badge/React-18-61DAFB.svg)](https://react.dev/)
+[![Tests](https://img.shields.io/badge/Tests-38%20Passed-brightgreen.svg)]()
 
 A standalone, production-ready research platform and interactive clinical dashboard implementing deep multimodal neural networks for screening echocardiogram-confirmed **Structural Heart Disease (SHD)** from standard 12-lead electrocardiogram (ECG) waveforms and routine tabular measurements.
 
@@ -41,12 +42,16 @@ The neural network outputs six independent probabilities via a multi-label sigmo
 
 ```text
 echonext-shd-app/
-├── app.py                     # Streamlit clinical dashboard with 5-section navigation
+├── app.py                     # FastAPI + React launcher entrypoint (previous Streamlit UI backed up at app.py.bak)
+├── app.py.bak                 # Backup of the original Streamlit frontend
+├── api.py                     # FastAPI backend wrapping inference, saliency, validation & reporting
+├── sample_profiles.py         # Deterministic synthetic benchmark patient profiles
+├── frontend/                  # React + Vite + Tailwind + Three.js + GSAP + Plotly web frontend
 ├── models.py                  # PyTorch HeartNet, ResNet ECGCNN, Tabular MLPs, Transformer Fusion
 ├── preprocessing.py           # 12-lead ECG tensor formatting & tabular feature encoding
 ├── validation.py              # Configuration validation, schema integrity & bounds checking
 ├── inference.py               # Single-model & 5-model ensemble inference engine (cached)
-├── visualization.py           # Interactive Plotly 12-lead ECG viewer, probability & saliency charts
+├── visualization.py           # Plotly figure helpers (kept for compatibility)
 ├── reporting.py               # Non-identifying PDF and CSV report export generators
 ├── requirements.txt           # Verified Python package dependencies
 ├── README.md                  # Complete system documentation & usage guide
@@ -76,7 +81,8 @@ echonext-shd-app/
 │   ├── subgroup_auroc.csv     # Demographic fairness auditing (Sex, Age, Setting, Race)
 │   └── multimodal_cnn_full_s3_history.json # 12-epoch training loss and validation AUROC
 │
-└── tests/                     # Automated pytest verification suite (33 tests)
+└── tests/                     # Automated pytest verification suite (38 tests)
+    ├── test_api.py            # FastAPI endpoints & inference parity verification
     ├── test_validation.py     # Configuration, label count, and threshold provenance tests
     ├── test_preprocessing.py  # 12-lead waveform validation, tabular missingness & bounds
     ├── test_inference.py      # Checkpoint loading, caching, eval mode, saliency & notebook parity
@@ -130,13 +136,16 @@ Ensure trained weights and JSON configuration files reside in their designated d
 
 ## Starting the Application
 
-Launch the research dashboard using Streamlit:
+Launch the FastAPI backend and built React web application:
 
 ```powershell
-streamlit run app.py
+.\.venv\Scripts\python.exe -m uvicorn api:app --host 127.0.0.1 --port 8000
+# or: .\.venv\Scripts\python.exe app.py
 ```
 
-Open your browser at `http://localhost:8501`.
+Open your browser at `http://127.0.0.1:8000`.
+
+For frontend development with hot-reload, keep Uvicorn running on port `8000` and run `npm run dev` inside `frontend/` (`http://localhost:5173`).
 
 ### Dashboard Navigation Guide:
 - **1. Dashboard:** Executive overview displaying active model version, test macro-AUROC, architecture comparison graph, and held-out test cohort benchmarks.
@@ -155,7 +164,8 @@ Run the full pytest automated test suite across all 5 verification modules:
 pytest -v
 ```
 
-All **33 tests** must pass:
+All **38 tests** must pass:
+- `tests/test_api.py`: Verifies FastAPI endpoints, `.npy` upload validation, PDF/CSV exports, benchmarks, and single/ensemble prediction parity.
 - `tests/test_validation.py`: Verifies configuration keys, label ordering, and threshold provenance.
 - `tests/test_preprocessing.py`: Validates 12-lead shape enforcement, NaN/Inf rejection, transposed `(2500, 12)` rejection, and tabular feature group encoding with missingness indicators.
 - `tests/test_inference.py`: Validates single-model and ensemble inference, model caching, eval mode enforcement, Gradient $\times$ Input saliency, and **prediction parity against the original notebook**.
@@ -199,3 +209,5 @@ The full EchoNext dataset ($N=100,000$ paired records, ~22 GB compressed ZIP) is
 3. **Derived Text Ground Truth:** Diagnostic labels were extracted from semi-structured echocardiography text reports rather than direct expert annotation of ultrasound video loops.
 4. **Attribution Explainability Scope:** The Gradient $\times$ Input saliency viewer highlights time intervals with high gradient sensitivity; this is an experimental mathematical attribution, not a clinically proven causal mechanism.
 
+#   E c h o n e x t - - - S t r u c t u r a l - H e a r t - D i e s e a s e  
+ 
